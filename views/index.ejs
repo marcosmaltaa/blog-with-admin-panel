@@ -1,0 +1,35 @@
+<%- include ('partials/header.ejs')%>
+    <%- include ('partials/homeNavBar.ejs')%>
+        <div class="container">
+            <div class="jumbotron">
+                <h1 class="display-4">Bem vindo!</h1>
+                <p class="lead">Este é um simples blog Teste.</p>
+                <hr class="my-4">
+                <p>Basicamente estou usando node para programar
+                </p>
+            </div>
+            <hr>
+            <% articles.forEach(article=> { %>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>
+                            <%= article.title %>
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <a href="/<%= article.slug %>" class="btn btn-success"> Ler artigo</a>
+                    </div>
+                </div>
+
+                <% }) %>
+
+                <div class = "row">
+                    <div class="col col-12">
+                    <a style="float:right;" href="/articles/page/2">Next >>></a>
+                    </div>
+                    <hr>
+                </div>
+                <hr>
+
+        </div>
+        <%- include ('partials/footer.ejs')%>

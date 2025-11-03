@@ -1,0 +1,67 @@
+<%- include ('../../partials/header.ejs')%>
+    <%- include ('../../partials/navbar.ejs')%>
+        <div class="container">
+            <hr>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Artigo: <%= article.title %>
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/articles/update">
+                        <input type="hidden" name="id" value="<%= article.id %>">
+
+                        <input class="form-control" type="text" name="title" placeholder="Defina o título do artigo"
+                            value="<%= article.title %>"><br>
+
+                        <textarea class="form-control" placeholder="Escreva seu artigo aqui" name="body"
+                            id="article"></textarea><br>
+
+                        <label>Categoria</label>
+                        <select name="category" class="form-control">
+                            <% categories.forEach((category)=> { %>
+                                <option value="<%= category.id %>" <%=category.id==article.categoryId ? "selected" : ""%>>
+                                    <%= category.title %>
+                                </option>
+                                <% }) %>
+                        </select><br>
+
+                        <button type="submit" class="btn btn-success">Atualizar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="content" style="display:none;">
+            <%- article.body %>
+
+        </div>
+        <%- include ('../../partials/footer.ejs')%>
+            <script src="/tinymce/tinymce.min.js"></script>
+            <script>
+
+                tinymce.init({
+                    selector: "#article",
+                    plugins: [
+                        'advlist',
+                        'autolink',
+                        'link',
+                        'image',
+                        'lists',
+                        'preview',
+                        'searchreplace',
+                        'wordcount',
+                        'fullscreen',
+                        'insertdatetime',
+                        'media',
+                        'save',
+                        'table',
+                        'emoticons',
+                    ],
+                    license_key: 'gpl',
+                    init_instance_callback: ()=>{
+                       tinymce.get("article").setContent(document.getElementById("content").innerHTML);
+                    }
+                })
+
+            </script>
